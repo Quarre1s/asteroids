@@ -1,5 +1,7 @@
 import pygame
 import constants
+import player
+import circleshape
 from logger import log_state
 
 
@@ -12,18 +14,24 @@ def main():
     pygame.init()
 
     clock = pygame.time.Clock()
-
     dt = 0
-
     running = True
-    screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
-
+    screen = pygame.display.set_mode(
+       (constants.SCREEN_WIDTH,
+        constants.SCREEN_HEIGHT)
+        )
+    player1 = player.Player(
+       (constants.SCREEN_WIDTH / 2),
+       (constants.SCREEN_HEIGHT / 2)
+       )
+    
     while running:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
              return
         screen.fill("black")
+        player1.draw(screen)
         pygame.display.flip()
         clock.tick(60)
         dt = clock.tick(60)
