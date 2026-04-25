@@ -16,9 +16,9 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
     running = True
-    updatable = pygame.sprite.group()
-    drawable = pygame.sprite.group()
-    player.containters = (updatable, drawable)
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    player.Player.containers = (updatable, drawable)
     screen = pygame.display.set_mode(
        (constants.SCREEN_WIDTH,
         constants.SCREEN_HEIGHT)
@@ -37,6 +37,7 @@ def main():
         updatable.update(dt)
         for obj in drawable:
            obj.draw(screen)
+        # player1.draw(screen)
         pygame.display.flip()
         clock.tick(60)
         dt = clock.tick(60) / 1000
