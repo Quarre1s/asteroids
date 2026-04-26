@@ -1,6 +1,8 @@
 import pygame
 from constants import *
 from player import *
+from asteroid import *
+from asteroidfield import *
 import circleshape
 from logger import log_state
 
@@ -18,11 +20,15 @@ def main():
     running = True
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
     screen = pygame.display.set_mode(
        (SCREEN_WIDTH,
         SCREEN_HEIGHT)
         )
+    field = AsteroidField()
     player1 = Player(
        (SCREEN_WIDTH / 2),
        (SCREEN_HEIGHT / 2)
@@ -37,7 +43,6 @@ def main():
         updatable.update(dt)
         for obj in drawable:
            obj.draw(screen)
-        # player1.draw(screen)
         pygame.display.flip()
         clock.tick(60)
         dt = clock.tick(60) / 1000
